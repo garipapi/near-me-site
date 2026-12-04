@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["8988L2X5VH.com.pachianolee.nearme"],
+        "components": [{ "/": "/p/*" }, { "/": "/p" }],
+        "appID": "8988L2X5VH.com.pachianolee.nearme",
+        "paths": ["/p/*", "/p"]
+      }
+    ]
+  }
+}
