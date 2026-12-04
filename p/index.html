@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>에피에서 프로필 보기 | 에피</title>
-<meta name="description" content="에피 앱에서 열면 보내 준 사람의 프로필을 볼 수 있어요. 만 19세 이상 이용 서비스.">
+<meta name="description" content="에피는 가까이 있는 사람의 프로필과 Instagram을 볼 수 있는 앱이에요. 만 19세 이상 이용 서비스.">
 <link rel="icon" href="../assets/icon.png">
 <link rel="apple-touch-icon" href="../assets/icon.png">
 <link rel="stylesheet" href="../style.css">
@@ -16,13 +16,38 @@
 <nav aria-label="사이트 메뉴"><a href="../index.html">앱 소개</a><a href="../support/index.html">FAQ · 문의</a><a href="../privacy/index.html">개인정보</a></nav>
 </header>
 <main id="main">
-<section class="doc-head">
-<p class="eyebrow">에피 프로필</p>
-<h1>에피에서 보낸<br>프로필이에요.</h1>
-<p class="lead">에피 앱에서 열면 보내 준 사람의 프로필을 볼 수 있어요. 에피가 설치되어 있으면 링크를 누를 때 앱에서 바로 열려요.</p>
-<p class="actions"><a class="button" href="https://apps.apple.com/kr/app/id6821581385">App Store에서 에피 받기</a><a class="button ghost" href="../index.html">에피 알아보기</a></p>
-<p class="badge">만 19세 이상 이용 서비스</p>
+<section class="sent">
+<div class="sent-card">
+<img id="sent-figure" src="../assets/icon.png" alt="" width="120" height="120">
+<h1 id="sent-title">근처에 있던 에피 이용자가<br>프로필을 보냈어요</h1>
+<p>에피는 가까이 있는 사람의 프로필과 Instagram을 볼 수 있는 앱이에요.</p>
+</div>
+<ul class="sent-points">
+<li>매칭도, 채팅방도 없어요.</li>
+<li>정확한 위치·주소·거리는 다른 사람에게 보이지 않아요.</li>
+<li>언제든 비공개로 바꾸거나 차단할 수 있어요.</li>
+</ul>
+<p><a class="button sent-button" href="https://apps.apple.com/kr/app/id6821581385">App Store에서 에피 받기</a></p>
+<p class="sent-safe">이 페이지는 로그인·결제·개인정보를 묻지 않아요.<br>모르는 사람에게 받았다면 그냥 닫으면 돼요.</p>
+<p class="sent-meta">App Store 정식 앱 · 만 19세 이상</p>
 </section>
+<script>
+(function () {
+  var h = new URLSearchParams(location.hash.slice(1));
+  var c = h.get('c');
+  var img = document.getElementById('sent-figure');
+  if (c && /^[a-z_]{2,20}$/.test(c)) {
+    img.onerror = function () { img.onerror = null; img.className = ''; img.src = '../assets/icon.png'; };
+    img.className = 'pixel';
+    img.src = '../assets/coats/' + c + '.png';
+  }
+  var n = (h.get('n') || '').trim().slice(0, 20);
+  if (n) {
+    var t = document.getElementById('sent-title');
+    t.textContent = n + ' 님이 에피 프로필을 보냈어요';
+  }
+})();
+</script>
 </main>
 <footer class="foot">
 <nav aria-label="문서"><a href="../support/index.html">고객지원</a><a href="../privacy/index.html">개인정보처리방침</a><a href="../terms/index.html">이용약관</a><a href="../delete-account/index.html">계정 삭제</a></nav>

@@ -94,3 +94,18 @@ details p { margin: 10px 0 0; color: var(--muted); }
   .cats img { width: 52px; height: 52px; }
   .top { flex-direction: column; align-items: flex-start; }
 }
+
+/* Profile link page (p/): effy orange, like the app. */
+.sent { --sent: #ff7a1a; --sent-soft: #fff4ea; max-width: 440px; margin: 8px auto 32px; }
+@media (prefers-color-scheme: dark) { .sent { --sent-soft: #2a1f17; } }
+.sent-card { background: var(--sent-soft); border-radius: 24px; padding: 28px 20px; text-align: center; }
+.sent-card img { width: 120px; height: 120px; border-radius: 22px; object-fit: contain; }
+.sent-card img.pixel { image-rendering: pixelated; border-radius: 0; }
+.sent-card h1 { font-size: 24px; line-height: 1.4; margin: 14px 0 8px; }
+.sent-card p { margin: 0; color: var(--muted); font-size: 15px; }
+.sent-points { list-style: none; padding: 0 4px; margin: 20px 0 0; }
+.sent-points li { position: relative; padding: 6px 0 6px 28px; font-size: 15px; }
+.sent-points li::before { content: "✓"; position: absolute; left: 4px; color: var(--sent); font-weight: 700; }
+.sent .sent-button { display: block; text-align: center; background: var(--sent); color: #fff; margin-top: 18px; }
+.sent-safe { background: var(--card); border-radius: 14px; padding: 12px 14px; color: var(--muted); font-size: 14px; margin: 16px 0 0; }
+.sent-meta { text-align: center; color: var(--muted); font-size: 13px; margin: 12px 0 0; }
